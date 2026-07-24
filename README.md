@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./banner.svg" alt="w17714m boot challenge" width="800px">
+  <img src="./banner_v1.svg" alt="w17714m boot challenge" width="800px">
 </p>
 
 
