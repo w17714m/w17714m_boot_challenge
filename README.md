@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="./banner.svg" alt="w17714m boot challenge" width="800px">
+</p>
+
+
 # API de Procesamiento de Mensajes
 
 API REST (FastAPI) para validar, filtrar, enriquecer y persistir mensajes de chat en SQLite.
