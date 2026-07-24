@@ -1,0 +1,27 @@
+@baseUrl = http://127.0.0.1:8000
+@username = admin
+@password = admin123
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+
+> {%
+client.global.set("accessToken", response.body.data.access_token);
+%}
+
+### Login - credenciales inválidas
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "{{username}}",
+  "password": "wrong-password"
+}

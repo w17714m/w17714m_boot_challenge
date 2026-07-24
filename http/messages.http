@@ -1,0 +1,112 @@
+@baseUrl = http://127.0.0.1:8000
+@username = admin
+@password = admin123
+@sessionId = session-abcdef
+@token= eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTc4NDkyNzY3MH0.d2anJ8InJ6tNwjELIKNoqqKWMUovEAV9z3B5HhO20sQ
+
+### Login (ejecutar primero)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+
+> {%
+client.global.set("accessToken", response.body.data.access_token);
+%}
+
+### Crear mensaje (requiere AUTH_ENABLED=true + Bearer)
+POST {{baseUrl}}/api/messages
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "message_id": "msg-8888889",
+  "session_id": "{{sessionId}}",
+  "content": "Hola, tengo una pregunta",
+  "timestamp": "2023-06-15T14:30:00Z",
+  "sender": "system"
+}
+
+> {%
+client.global.set("accessToken", response.headers.valueOf("X-Access-Token") || client.global.get("accessToken"));
+%}
+
+### Crear mensaje de usuario
+POST {{baseUrl}}/api/messages
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "message_id": "msg-user-001",
+  "session_id": "{{sessionId}}",
+  "content": "Necesito ayuda con mi saldo",
+  "timestamp": "2023-06-15T14:31:00Z",
+  "sender": "user"
+}
+
+### Crear mensaje - contenido inapropiado (400)
+POST {{baseUrl}}/api/messages
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "message_id": "msg-bad-001",
+  "session_id": "{{sessionId}}",
+  "content": "esto es spam",
+  "timestamp": "2023-06-15T14:32:00Z",
+  "sender": "user"
+}
+
+### Crear mensaje - sender inválido (422)
+POST {{baseUrl}}/api/messages
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "message_id": "msg-invalid-sender",
+  "session_id": "{{sessionId}}",
+  "content": "mensaje con sender invalido",
+  "timestamp": "2023-06-15T14:33:00Z",
+  "sender": "bot"
+}
+
+### Crear mensaje sin token (401 si AUTH_ENABLED=true)
+POST {{baseUrl}}/api/messages
+Content-Type: application/json
+Accept: application/json
+
+{
+  "message_id": "msg-no-auth",
+  "session_id": "{{sessionId}}",
+  "content": "sin autorizacion",
+  "timestamp": "2023-06-15T14:34:00Z",
+  "sender": "user"
+}
+
+### Listar mensajes de la sesión
+GET {{baseUrl}}/api/messages/{{sessionId}}
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Listar mensajes - paginación
+GET {{baseUrl}}/api/messages/{{sessionId}}?limit=10&offset=0
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Listar mensajes - filtro por sender
+GET {{baseUrl}}/api/messages/{{sessionId}}?sender=user
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Listar mensajes - búsqueda por texto
+GET {{baseUrl}}/api/messages/{{sessionId}}?q=saldo
+Authorization: Bearer {{accessToken}}
+Accept: application/json

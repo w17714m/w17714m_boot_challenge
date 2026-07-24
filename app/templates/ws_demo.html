@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}WS Demo — Messages{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header">Login JWT</div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label" for="username">Usuario</label>
+          <input id="username" class="form-control" value="admin">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Contraseña</label>
+          <input id="password" type="password" class="form-control" value="admin123">
+        </div>
+        <button id="loginBtn" class="btn btn-primary w-100" type="button">Login</button>
+        <div class="mb-3 mt-3">
+          <label class="form-label" for="accessToken">Bearer token (JWT)</label>
+          <textarea
+            id="accessToken"
+            class="form-control font-monospace"
+            rows="3"
+            placeholder="Pegue el access_token o use Login"
+          ></textarea>
+        </div>
+        <div class="form-text" id="authStatus">Sin token — Login o pegue un JWT</div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+      <div class="card-header">Sesión WebSocket</div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label" for="sessionId">session_id</label>
+          <input id="sessionId" class="form-control" value="session-demo">
+        </div>
+        <div class="d-flex gap-2">
+          <button id="connectBtn" class="btn btn-success flex-fill" type="button">Connect</button>
+          <button id="disconnectBtn" class="btn btn-outline-secondary flex-fill" type="button">Disconnect</button>
+        </div>
+        <div class="mt-3">
+          Estado: <span id="wsStatus" class="badge text-bg-secondary">desconectado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-header">Agregar mensaje</div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label" for="content">content</label>
+            <input id="content" class="form-control" placeholder="Escribe un mensaje">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="sender">sender</label>
+            <select id="sender" class="form-select">
+              <option value="user">user</option>
+              <option value="system">system</option>
+            </select>
+          </div>
+        </div>
+        <button id="sendBtn" class="btn btn-primary mt-3" type="button">Enviar</button>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Mensajes</span>
+        <button id="loadBtn" class="btn btn-sm btn-outline-primary" type="button">Cargar historial</button>
+      </div>
+      <ul id="messagesList" class="list-group list-group-flush"></ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/ws_demo.js"></script>
+{% endblock %}

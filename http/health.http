@@ -1,0 +1,9 @@
+@baseUrl = http://127.0.0.1:8000
+
+### Health
+GET {{baseUrl}}/health
+Accept: application/json
+
+### Demo WebSocket (HTML)
+GET {{baseUrl}}/ws-demo
+Accept: text/html
